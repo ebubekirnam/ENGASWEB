@@ -826,7 +826,7 @@
             margin-top: 20px;
         }
 
-        iframe {
+        iframe:not(.instagram-media) {
             width: 100%;
             height: 100%;
             border: 0;
@@ -911,6 +911,10 @@
         .insta-grid .instagram-media { margin: 0 !important; width: 100% !important; max-width: 420px !important; min-width: 300px !important; background: #fff; border: 0; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,.45); }
         .insta-grid blockquote.instagram-media { padding: 28px 16px; text-align: center; }
         .insta-grid blockquote.instagram-media a { color: #0b67c2; font-weight: 600; }
+        .insta-profile { display: flex; justify-content: center; margin-bottom: 32px; }
+        .insta-profile .instagram-media { margin: 0 !important; width: 100% !important; max-width: 540px !important; min-width: 300px !important; background: #fff; border: 0; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,.45); }
+        .insta-profile blockquote.instagram-media { padding: 28px 16px; text-align: center; }
+        .insta-profile blockquote.instagram-media a { color: #0b67c2; font-weight: 600; }
         .insta-follow { text-align: center; margin-top: 36px; }
 
         /* TANITIM BROŞÜRÜ */
@@ -1251,6 +1255,11 @@
                 <div class="reveal">
                     <h2 class="section-title" id="instagram-baslik">Instagram'da ENGAS</h2>
                     <p class="section-subtitle">Sahadan ve atölyeden son paylaşımlarımız.</p>
+                </div>
+                <div class="insta-profile">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/engasotomasyon/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/engasotomasyon/" target="_blank" rel="noopener">Engas (@engasotomasyon) Instagram sayfası</a>
+                    </blockquote>
                 </div>
                 <div class="insta-grid" id="insta-grid">
                     <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DgAB99_tD6m/" data-instgrm-version="14">
