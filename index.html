@@ -905,6 +905,22 @@
                 display: none;
             }
         }
+
+        /* TANITIM BROŞÜRÜ */
+        .doc-grid { display: grid; gap: 40px; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; }
+        .doc-cover { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 25px 60px rgba(0,0,0,.55); transition: transform .3s ease, border-color .3s ease; max-width: 380px; margin: 0 auto; }
+        .doc-cover:hover { transform: translateY(-6px); border-color: var(--primary); }
+        .doc-cover img { width: 100%; height: auto; display: block; }
+        .feature-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 24px 0 28px; }
+        .feature { padding: 14px 16px; border-radius: 14px; background: rgba(15,23,42,.6); border: 1px solid rgba(148,163,184,.2); }
+        .feature strong { display: block; color: #fff; font-size: 15px; margin-bottom: 4px; }
+        .feature span { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+        .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+        .btn-doc { display: inline-block; padding: 12px 26px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #1a1205; background: linear-gradient(135deg, #f8b400, #d97706); box-shadow: 0 12px 28px rgba(248,180,0,.35); transition: transform .3s ease; }
+        .btn-doc:hover { color: #1a1205; transform: translateY(-3px); }
+        .file-note { color: var(--muted); font-size: 13px; margin-top: 12px; }
+        @media (max-width:960px) { .doc-grid { grid-template-columns: minmax(0,1fr); } }
+        @media (max-width:560px) { .feature-grid { grid-template-columns: minmax(0,1fr); } }
     </style>
 </head>
 <body>
@@ -931,6 +947,7 @@
                         <a href="#hakkimizda">Hakkımızda</a>
                         <a href="#hizmetler">Hizmetler</a>
                         <a href="#yazilim">Yazılımlar</a>
+                        <a href="#brosur">Broşür</a>
                         <a href="#galeri">Galeri</a>
                         <a href="#iletisim">İletişim</a>
                         <a href="tel:+902223207853" class="btn-nav" aria-label="Telefon: +90 222 320 78 53">
@@ -943,6 +960,7 @@
                 <a href="#hakkimizda">Hakkımızda</a>
                 <a href="#hizmetler">Hizmetler</a>
                 <a href="#yazilim">Yazılımlar</a>
+                <a href="#brosur">Broşür</a>
                 <a href="#galeri">Galeri</a>
                 <a href="#iletisim">İletişim</a>
                 <a href="tel:+902223207853">+90 222 320 78 53</a>
@@ -965,6 +983,7 @@
                     <div class="hero-actions">
                         <a href="tel:+902223207853" class="btn-primary">Bize Ulaşın</a>
                         <a href="#yazilim" class="btn-ghost" style="display: inline-flex; align-items: center; justify-content: center;">Yazılımları İncele</a>
+                        <a href="docs/ENGAS_Brosur.pdf" target="_blank" rel="noopener" class="btn-ghost" style="display: inline-flex; align-items: center; justify-content: center;">Broşür (PDF)</a>
                     </div>
                 </div>
 
@@ -1057,7 +1076,7 @@
                                 </tr>
                                 <tr>
                                     <td>Web:</td>
-                                    <td><a href="https://www.engas.com.tr" target="_blank">www.engas.com.tr</a></td>
+                                    <td><a href="https://www.engas.com.tr" target="_blank" rel="noopener">www.engas.com.tr</a></td>
                                 </tr>
                             </table>
                         </div>
@@ -1126,7 +1145,7 @@
                                 <li>Günlük Raporlama</li>
                                 <li>BOTAŞ Scada Entegrasyonu</li>
                             </ul>
-                            <a href="https://e.pcloud.link/publink/show?code=kZ2thAZGQVgNhXtDpypRPA0vR0O34oPO5q7" target="_blank" class="btn-download">Yazılımı İndir</a>
+                            <a href="https://e.pcloud.link/publink/show?code=kZ2thAZGQVgNhXtDpypRPA0vR0O34oPO5q7" target="_blank" rel="noopener" class="btn-download">Yazılımı İndir</a>
                         </div>
                     </article>
 
@@ -1140,9 +1159,37 @@
                                 <li>Üst Isıl Değer (ISO6976)</li>
                                 <li>Kelton benzeri hassasiyet</li>
                             </ul>
-                            <a href="https://e.pcloud.link/publink/show?code=kZ4YhAZbnP7mu5H648LaT8En28yAFm5dLTy" target="_blank" class="btn-download">ENGASISO İndir</a>
+                            <a href="https://e.pcloud.link/publink/show?code=kZ4YhAZbnP7mu5H648LaT8En28yAFm5dLTy" target="_blank" rel="noopener" class="btn-download">ENGASISO İndir</a>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="brosur" aria-labelledby="brosur-baslik">
+            <div class="container doc-grid">
+                <div class="reveal">
+                    <a class="doc-cover" href="docs/ENGAS_Brosur.pdf" target="_blank" rel="noopener" aria-label="ENGAS SCADA tanıtım broşürünü aç (PDF)">
+                        <img src="images/brosur-kapak.png" alt="ENGAS SCADA tanıtım broşürünün kapağı" width="794" height="1123" loading="lazy">
+                    </a>
+                </div>
+                <div class="reveal">
+                    <div class="badge">Tanıtım Broşürü</div>
+                    <h2 class="section-title" id="brosur-baslik" style="text-align:left;">ENGAS SCADA: istasyonunuz tek ekranda</h2>
+                    <p style="color:var(--muted); font-size:16px;">Akış bilgisayarı, kromatograf ve RTU verilerini toplar, kayıt altına alır, raporlar ve DNP3 ile merkeze iletir. Ayrıntılar üç sayfalık broşürde.</p>
+                    <div class="feature-grid">
+                        <div class="feature"><strong>Anlık Akış ve Trend</strong><span>Bütün hatlar tek tabloda; en çok 8 değerin geçmişi aynı grafikte.</span></div>
+                        <div class="feature"><strong>AGA8 / ISO 6976 doğrulama</strong><span>Akış bilgisayarının hesabını bağımsız olarak yeniden hesaplar ve karşılaştırır.</span></div>
+                        <div class="feature"><strong>Otomatik raporlama</strong><span>Günlük ve aylık raporlar; PDF arşivi ve otomatik yazdırma.</span></div>
+                        <div class="feature"><strong>DNP3 merkez haberleşmesi</strong><span>32 / 64 bit analog, kalite bayrağı, merkezden saat eşitleme.</span></div>
+                        <div class="feature"><strong>Geniş cihaz desteği</strong><span>Akış bilgisayarı, hacim düzeltici, USM, GC, RTU; Modbus TCP ve RTU.</span></div>
+                        <div class="feature"><strong>Web arayüzü</strong><span>İstasyonu ağdaki herhangi bir bilgisayardan izleyin.</span></div>
+                    </div>
+                    <div class="btn-row">
+                        <a href="docs/ENGAS_Brosur.pdf" target="_blank" rel="noopener" class="btn-doc">Broşürü Aç (PDF)</a>
+                        <a href="docs/ENGAS_Brosur.pdf" download class="btn-ghost">İndir</a>
+                    </div>
+                    <p class="file-note">PDF · 3 sayfa · yaklaşık 1,5 MB</p>
                 </div>
             </div>
         </section>
@@ -1202,7 +1249,7 @@
                     <table class="company-info-table" style="margin-top:0;">
                         <tr><td>Telefon:</td><td><a href="tel:+902223207853">+90 222 320 78 53</a></td></tr>
                         <tr><td>E-posta:</td><td><a href="mailto:info@engas.com.tr">info@engas.com.tr</a></td></tr>
-                        <tr><td>Web:</td><td><a href="https://www.engas.com.tr" target="_blank">www.engas.com.tr</a></td></tr>
+                        <tr><td>Web:</td><td><a href="https://www.engas.com.tr" target="_blank" rel="noopener">www.engas.com.tr</a></td></tr>
                         <tr><td>Adres:</td><td>BATIKENT MAH. HAYRETTİN KARACA SK. NO: 42B TEPEBAŞI / ESKİŞEHİR</td></tr>
                     </table>
                 </div>
@@ -1240,6 +1287,7 @@
 
     <footer style="border-top:1px solid rgba(255,255,255,0.1); background:#020617; padding:40px 0; color:var(--muted); font-size:13px;">
         <div class="container" style="text-align:center;">
+            <p style="margin:0 0 10px;"><a href="docs/ENGAS_Brosur.pdf" target="_blank" rel="noopener">Tanıtım Broşürü (PDF)</a></p>
             <p>© <span id="yil"></span> ENGAS Elektrik Otomasyon ve Enerji Sistemleri Ltd. Şti.</p>
         </div>
     </footer>
@@ -1292,6 +1340,7 @@
         const lightboxImg = document.getElementById('lightbox-img');
         function openLightbox(src) { lightboxImg.src = src; lightbox.classList.add('active'); }
         function closeLightbox() { lightbox.classList.remove('active'); }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
         // ESKİ NOKTA-ÇİZGİ ANİMASYONU
         const canvas = document.getElementById('energy-canvas');
