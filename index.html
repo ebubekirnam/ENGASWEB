@@ -906,6 +906,13 @@
             }
         }
 
+        /* INSTAGRAM */
+        .insta-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(328px, 1fr)); justify-items: center; align-items: start; }
+        .insta-grid .instagram-media { margin: 0 !important; width: 100% !important; max-width: 420px !important; min-width: 300px !important; background: #fff; border: 0; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,.45); }
+        .insta-grid blockquote.instagram-media { padding: 28px 16px; text-align: center; }
+        .insta-grid blockquote.instagram-media a { color: #0b67c2; font-weight: 600; }
+        .insta-follow { text-align: center; margin-top: 36px; }
+
         /* TANITIM BROŞÜRÜ */
         .doc-grid { display: grid; gap: 40px; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; }
         .doc-cover { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 25px 60px rgba(0,0,0,.55); transition: transform .3s ease, border-color .3s ease; max-width: 380px; margin: 0 auto; }
@@ -1239,6 +1246,35 @@
             </div>
         </section>
 
+        <section id="instagram" aria-labelledby="instagram-baslik">
+            <div class="container">
+                <div class="reveal">
+                    <h2 class="section-title" id="instagram-baslik">Instagram'da ENGAS</h2>
+                    <p class="section-subtitle">Sahadan ve atölyeden son paylaşımlarımız.</p>
+                </div>
+                <div class="insta-grid" id="insta-grid">
+                    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DgAB99_tD6m/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/p/DgAB99_tD6m/" target="_blank" rel="noopener">Bu gönderiyi Instagram'da gör</a>
+                    </blockquote>
+                    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DbKfyGZtnmh/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/p/DbKfyGZtnmh/" target="_blank" rel="noopener">Bu gönderiyi Instagram'da gör</a>
+                    </blockquote>
+                    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DZ482c3tfBd/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/p/DZ482c3tfBd/" target="_blank" rel="noopener">Bu gönderiyi Instagram'da gör</a>
+                    </blockquote>
+                    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DZR_od9Ne4A/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/p/DZR_od9Ne4A/" target="_blank" rel="noopener">Bu gönderiyi Instagram'da gör</a>
+                    </blockquote>
+                    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DYjmA92DWsb/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/p/DYjmA92DWsb/" target="_blank" rel="noopener">Bu gönderiyi Instagram'da gör</a>
+                    </blockquote>
+                </div>
+                <div class="insta-follow">
+                    <a href="https://www.instagram.com/engasotomasyon/" target="_blank" rel="noopener" class="btn-primary">@engasotomasyon'u takip edin</a>
+                </div>
+            </div>
+        </section>
+
         <section id="iletisim">
             <div class="container contact-grid">
                 <div class="contact-info-side reveal delay-1">
@@ -1287,13 +1323,31 @@
 
     <footer style="border-top:1px solid rgba(255,255,255,0.1); background:#020617; padding:40px 0; color:var(--muted); font-size:13px;">
         <div class="container" style="text-align:center;">
-            <p style="margin:0 0 10px;"><a href="docs/ENGAS_Brosur.pdf" target="_blank" rel="noopener">Tanıtım Broşürü (PDF)</a></p>
+            <p style="margin:0 0 10px;"><a href="docs/ENGAS_Brosur.pdf" target="_blank" rel="noopener">Tanıtım Broşürü (PDF)</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/engasotomasyon/" target="_blank" rel="noopener">Instagram</a></p>
             <p>© <span id="yil"></span> ENGAS Elektrik Otomasyon ve Enerji Sistemleri Ltd. Şti.</p>
         </div>
     </footer>
 
     <script>
         document.getElementById("yil").textContent = new Date().getFullYear();
+
+        (function () {
+            var grid = document.getElementById('insta-grid');
+            if (!grid) return;
+            var loaded = false;
+            function loadInstagram() {
+                if (loaded) return; loaded = true;
+                var sc = document.createElement('script');
+                sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+                document.body.appendChild(sc);
+            }
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadInstagram(); }
+                }, { rootMargin: '600px 0px' });
+                io.observe(grid);
+            } else { loadInstagram(); }
+        })();
 
         const toggle = document.querySelector('.nav-toggle');
         const mobileMenu = document.getElementById('mobil-menu');
