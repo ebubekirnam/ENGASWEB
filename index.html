@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8" />
@@ -931,7 +931,28 @@
         .file-note { color: var(--muted); font-size: 13px; margin-top: 12px; }
         @media (max-width:960px) { .doc-grid { grid-template-columns: minmax(0,1fr); } }
         @media (max-width:560px) { .feature-grid { grid-template-columns: minmax(0,1fr); } }
-    </style>
+
+        /* Ana sayfa videosu (sessiz, otomatik oynar) */
+        .hero-video { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #020617; aspect-ratio: 16 / 9; }
+        .hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .video-sound-btn { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); background: rgba(2,6,23,.75); color: #fff; font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; backdrop-filter: blur(6px); }
+        .video-sound-btn:hover, .video-sound-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+        .hero-chips { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+        .hero-chips div { background: rgba(15,23,42,.8); border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 10px 12px; }
+        .hero-chips span { display: block; font-size: 10px; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: .05em; }
+        .hero-chips strong { display: block; color: #fff; font-size: 13px; margin-top: 2px; }
+        @media (max-width:560px) { .hero-chips { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+        /* Videolar bölümü */
+        .video-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+        .video-card { margin: 0; background: rgba(15,23,42,.8); border: 1px solid rgba(148,163,184,.25); border-radius: 18px; overflow: hidden; transition: border-color .3s ease; }
+        .video-card:hover { border-color: var(--primary); }
+        .video-card.genis { grid-column: 1 / -1; }
+        .video-card video { display: block; width: 100%; height: auto; background: #000; }
+        .video-card figcaption { padding: 16px 18px 18px; }
+        .video-card figcaption strong { display: block; color: #fff; font-size: 16px; margin-bottom: 6px; }
+        .video-card figcaption span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+        .video-card time { display: block; color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 6px; }    </style>
 </head>
 <body>
     <canvas id="energy-canvas"></canvas>
@@ -958,6 +979,7 @@
                         <a href="#hizmetler">Hizmetler</a>
                         <a href="#yazilim">Yazılımlar</a>
                         <a href="#brosur">Broşür</a>
+                        <a href="#videolar">Videolar</a>
                         <a href="#galeri">Galeri</a>
                         <a href="#projeler">Projeler</a>
                         <a href="#iletisim">İletişim</a>
@@ -972,6 +994,7 @@
                 <a href="#hizmetler">Hizmetler</a>
                 <a href="#yazilim">Yazılımlar</a>
                 <a href="#brosur">Broşür</a>
+                <a href="#videolar">Videolar</a>
                 <a href="#galeri">Galeri</a>
                 <a href="#projeler">Projeler</a>
                 <a href="#iletisim">İletişim</a>
@@ -999,36 +1022,17 @@
                     </div>
                 </div>
 
-                <div class="hero-card-container reveal delay-2" id="hero-tilt-card">
-                    <div class="hero-card">
-                        <div class="hero-card-inner">
-                            <div class="card-header" style="display:flex; justify-content:space-between; align-items:flex-start;">
-                                <div>
-                                    <div style="font-size:11px; color:#60a5fa; font-weight:700; text-transform:uppercase;">GÜVENİLİR MÜHENDİSLİK & SCADA</div>
-                                    <div class="card-title" style="font-size:20px; font-weight:700; color:#fff;">BOTAŞ Onaylı & Anahtar Teslim</div>
-                                </div>
-                                <div style="background:rgba(34,197,94,0.2); color:#4ade80; padding:4px 10px; border-radius:99px; font-size:11px; font-weight:700; border:1px solid rgba(34,197,94,0.5);">EPDK Sertifikalı</div>
-                            </div>
-
-                            <div class="metric-grid">
-                                <div class="metric">
-                                    <div class="metric-title">İSTASYON</div>
-                                    <div class="metric-value">RMS-A / RMS-B</div>
-                                </div>
-                                <div class="metric">
-                                    <div class="metric-title">PROTOKOL</div>
-                                    <div class="metric-value">DNP3 / Modbus</div>
-                                </div>
-                                <div class="metric">
-                                    <div class="metric-title">HESAPLAMA</div>
-                                    <div class="metric-value">AGA8 / ISO6976</div>
-                                </div>
-                                <div class="metric">
-                                    <div class="metric-title">OTOMASYON</div>
-                                    <div class="metric-value">PLC & Scada</div>
-                                </div>
-                            </div>
-                        </div>
+                <div class="reveal delay-2">
+                    <!-- Ana sayfa videosu: tarayıcılar yalnızca SESSİZ videoyu kendiliğinden oynatır; ses düğmeyle açılır -->
+                    <div class="hero-video">
+                        <video id="hero-video" src="videos/engas-olcum-yazilimi.mp4" poster="videos/engas-olcum-yazilimi.jpg" autoplay muted loop playsinline preload="auto" aria-label="ENGAS Ölçüm Yazılımı tanıtım videosu"></video>
+                        <button type="button" class="video-sound-btn" id="hero-sound" aria-pressed="false">🔇 Sesi Aç</button>
+                    </div>
+                    <div class="hero-chips">
+                        <div><span>İstasyon</span><strong>RMS-A / RMS-B</strong></div>
+                        <div><span>Protokol</span><strong>DNP3 / Modbus</strong></div>
+                        <div><span>Hesaplama</span><strong>AGA8 / ISO6976</strong></div>
+                        <div><span>Otomasyon</span><strong>PLC &amp; Scada</strong></div>
                     </div>
                 </div>
             </div>
@@ -1202,6 +1206,35 @@
                         <a href="docs/ENGAS_Brosur.pdf" download class="btn-ghost">İndir</a>
                     </div>
                     <p class="file-note">PDF · 3 sayfa · yaklaşık 1,5 MB</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="videolar" aria-labelledby="videolar-baslik">
+            <div class="container">
+                <div class="reveal">
+                    <h2 class="section-title" id="videolar-baslik">Videolar</h2>
+                    <p class="section-subtitle">Yazılımımızı ve sahada tamamladığımız projeleri videolarla izleyin.</p>
+                </div>
+                <div class="video-grid reveal">
+                    <!-- YENİ VİDEO EKLEMEK İÇİN: videoyu "videos" klasörüne koyun, aşağıdaki
+                         <figure> bloğunu kopyalayıp en üste yapıştırın; src, poster, tarih ve metni değiştirin. -->
+                    <figure class="video-card">
+                        <video src="videos/engas-olcum-yazilimi.mp4" poster="videos/engas-olcum-yazilimi.jpg" controls playsinline preload="none"></video>
+                        <figcaption>
+                            <time datetime="2026-12-07">7 Aralık 2026</time>
+                            <strong>ENGAS Ölçüm Yazılımı</strong>
+                            <span>Canlı istasyon mimiği, anlık akış ve enerji değerleri, AGA8 / ISO 6976 hesabı, otomatik raporlar ve BOTAŞ SCADA uyumu. Yerel ekrandan ya da web tarayıcısından erişim.</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="video-card">
+                        <video src="videos/gonen-ms-a.mp4" poster="videos/gonen-ms-a.jpg" controls playsinline preload="none"></video>
+                        <figcaption>
+                            <time datetime="2026-12-06">6 Aralık 2026</time>
+                            <strong>Gönen MS-A Ölçüm İstasyonu devrede</strong>
+                            <span>Torosgaz için otomasyon ve SCADA entegrasyonu; BOTAŞ kabulleri otomasyon eksiği olmadan tamamlandı.</span>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -1389,6 +1422,29 @@
             card.addEventListener('mousemove', (e) => handleTilt(e, card));
             card.addEventListener('mouseleave', () => resetTilt(card));
         });
+
+        // Ana sayfa videosu: sessiz başlar, düğmeyle ses açılır; görünmezken durur; başka video oynarken durur
+        const heroVideo = document.getElementById('hero-video');
+        const heroSound = document.getElementById('hero-sound');
+        let heroUserPaused = false;
+        if (heroVideo) {
+            const tryPlay = () => { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); };
+            heroSound.addEventListener('click', () => {
+                heroVideo.muted = !heroVideo.muted;
+                if (!heroVideo.muted) { heroUserPaused = false; tryPlay(); }
+                heroSound.textContent = heroVideo.muted ? '🔇 Sesi Aç' : '🔊 Sesi Kapat';
+                heroSound.setAttribute('aria-pressed', String(!heroVideo.muted));
+            });
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(entries => entries.forEach(en => {
+                    if (en.isIntersecting) { if (!heroUserPaused) tryPlay(); } else heroVideo.pause();
+                }), { threshold: 0.25 }).observe(heroVideo);
+            }
+            document.querySelectorAll('.video-card video').forEach(v => v.addEventListener('play', () => {
+                heroUserPaused = true; heroVideo.pause();
+                document.querySelectorAll('.video-card video').forEach(o => { if (o !== v) o.pause(); });
+            }));
+        }
 
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
